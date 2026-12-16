@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://rherzdrxeasaxvlfgghc.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Kundenportal</title>
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<header>
+  <div class="marke" aria-hidden="true"></div>
+  <div><h1 id="buero">Kundenportal</h1><p class="leise" id="firma">Belege sicher abgeben</p></div>
+</header>
+
+<main>
+  <section id="ohne-link" class="karte" hidden>
+    <h2>Dieser Link ist nicht (mehr) gültig</h2>
+    <p>Bitte fragen Sie Ihr Buchhaltungsbüro nach Ihrem persönlichen Link. Belege können Sie jederzeit auch per Chat oder E-Mail schicken.</p>
+  </section>
+
+  <section id="hochladen" class="karte" hidden>
+    <h2>Belege hochladen</h2>
+    <label class="ablage" id="ablage" for="datei">
+      <input type="file" id="datei" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.webp,.xml,.csv,.sta,.txt">
+      <strong>Dateien wählen oder Foto aufnehmen</strong>
+      <span class="leise">oder hierher ziehen · PDF, Foto, Kontoauszug · bis 25 MB je Datei</span>
+    </label>
+    <ul id="liste" class="liste" aria-live="polite"></ul>
+  </section>
+
+  <section id="freischalten" class="karte" hidden>
+    <h2>Ihren Stand ansehen</h2>
+    <p>Zum Schutz Ihrer Daten bestätigen Sie dieses Gerät einmalig mit einem Code. Wir schicken ihn an Ihren hinterlegten Kontakt.</p>
+    <p><button id="code-anfordern" type="button">Code schicken</button></p>
+    <div id="code-feld" hidden>
+      <label for="code">Code aus der Nachricht</label>
+      <div class="reihe"><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+      <button id="code-senden" type="button">Bestätigen</button></div>
+    </div>
+    <p id="code-hinweis" class="hinweis" role="status"></p>
+  </section>
+
+  <section id="stand" hidden>
+    <div class="kacheln">
+      <div class="karte kachel"><span class="zahl" id="belege-monat">–</span><span class="leise">Belege im <span id="monat"></span></span></div>
+      <div class="karte kachel"><span class="zahl" id="fragen-zahl">–</span><span class="leise">offene Fragen</span></div>
+    </div>
+    <div class="karte" id="fragen-karte" hidden>
+      <h2>Fragen an Sie</h2>
+      <ul id="fragen" class="liste"></ul>
+      <p class="leise">Antworten Sie einfach im Chat oder per E-Mail, wie Sie es gewohnt sind.</p>
+    </div>
+    <div class="karte">
+      <h2>Zuletzt hochgeladen</h2>
+      <ul id="uploads" class="liste"></ul>
+    </div>
+    <div class="karte" id="checkliste-karte" hidden>
+      <h2>Monat <span id="checkliste-monat"></span></h2>
+      <ul id="checkliste" class="liste"></ul>
+      <p class="leise">Eine Servicekontrolle Ihres Buchhaltungsbüros, kein steuerlicher Abschluss.</p>
+    </div>
+    <div class="karte">
+      <h2>Ihre Rechnungen</h2>
+      <ul id="rechnungen" class="liste"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="leise">Die Übertragung ist verschlüsselt, gespeichert wird in Frankfurt. Dieser Link gehört nur Ihnen, bitte nicht weitergeben.</footer>
+<script src="konfig.js"></script>
+<script src="portal.js"></script>
+</body>
+</html>
