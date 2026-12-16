@@ -345,7 +345,7 @@
           el('div', {}, [a.workflow, a.ergebnisse_7_tage + ' Ergebnisse in 7 Tagen', a.freigaben_offen ? a.freigaben_offen + ' warten auf dich' : '',
             a.abgelehnt_7_tage ? a.abgelehnt_7_tage + ' abgelehnt' : ''].filter(Boolean).join(' · ')))))];
     };
-    setze(inhalt, el('h1', {}, 'Dein Team'), gruppe('buero', 'Büro'), gruppe('marketing', 'Marketing'));
+    setze(inhalt, el('h1', {}, 'Dein Team'), gruppe('leitung', 'Leitung'), gruppe('buero', 'Büro'), gruppe('marketing', 'Marketing'));
   }
 
   // ------------------------------------------------------------ Start
